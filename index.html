@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101214" />
+    <meta
+      name="description"
+      content="Draw a digit, replay the training of a CUDA neural network and explore timings, GPU memory use and kernel profiles on an RTX 4070 Laptop GPU."
+    />
+    <link rel="icon" type="image/svg+xml" href="./digitlab.svg" />
+    <title>DigitLab · Handwriting recognition</title>
+    <script type="module" crossorigin src="./assets/index-B0OlGQ5T.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-YAm06ww1.css">
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="logo" href="./"
+          ><img src="./digitlab.svg" alt="" width="30" height="30" />DigitLab</a
+        >
+        <nav aria-label="Main">
+          <a href="#playground" id="labLink" aria-current="page">Playground</a>
+          <a href="#benchmarks" id="benchLink">Benchmarks</a>
+        </nav>
+        <div class="tools">
+          <button id="guideButton"><i data-lucide="book-open"></i>How it works</button>
+          <a
+            class="source"
+            href="https://github.com/shreyvrj/digitlab"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Source on GitHub"
+            >GitHub<i data-lucide="arrow-up-right"></i
+          ></a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="loading" role="status">Loading the trained network…</div>
+      <div id="failure" class="notice" role="alert" hidden>
+        <span>Couldn’t load the experiment. Check your connection and try again.</span>
+        <button id="retry">Retry</button>
+      </div>
+      <section id="lab" aria-labelledby="labTitle" hidden>
+        <div class="intro">
+          <div>
+            <h1 id="labTitle">Digit recognition</h1>
+            <p>Draw a digit from 0 to 9 or edit the sample to see how the network responds.</p>
+          </div>
+          <button id="examples" class="outline">
+            <i data-lucide="layout-grid"></i>Try a sample<i data-lucide="chevron-down"></i>
+          </button>
+        </div>
+        <div class="workbench">
+          <section class="input">
+            <div class="sectionTitle">
+              <h2>Input</h2>
+              <span><span id="origin"></span>28 × 28 px</span>
+            </div>
+            <div class="surface">
+              <canvas
+                id="ink"
+                width="560"
+                height="560"
+                aria-label="Editable digit. Use Try a sample for keyboard input."
+                role="img"
+              ></canvas>
+              <span id="emptyTip" hidden>Draw here</span>
+            </div>
+            <div class="edit">
+              <div class="group">
+                <button id="pen" aria-pressed="true" title="Draw with the pen">
+                  <i data-lucide="pencil"></i>Draw
+                </button>
+                <button id="erase" aria-pressed="false" title="Erase strokes">
+                  <i data-lucide="eraser"></i>Erase
+                </button>
+              </div>
+              <button id="undo" class="icon" title="Undo" aria-label="Undo" disabled>
+                <i data-lucide="undo-2"></i>
+              </button>
+              <button id="clear">Clear</button>
+            </div>
+          </section>
+          <section class="hidden">
+            <div class="sectionTitle">
+              <h2>Hidden layer</h2>
+              <button class="explain" id="networkInfo" aria-label="How to read the hidden layer">
+                <i data-lucide="info"></i></button
+              ><span>128 neurons</span>
+            </div>
+            <div class="signal">
+              <canvas id="flow" role="img" aria-label="Activations from the hidden layer"></canvas>
+            </div>
+            <div class="networkSummary">
+              <span id="count"></span><span class="scale">Low<span></span>High</span>
+            </div>
+          </section>
+          <section class="output">
+            <div class="sectionTitle">
+              <h2>Prediction</h2>
+              <span>Softmax</span>
+            </div>
+            <div class="answer" role="status" aria-atomic="true">
+              <span class="sr-only">Predicted digit</span>
+              <div id="prediction"></div>
+              <div class="certainty"><strong id="probability"></strong><span>Confidence</span></div>
+            </div>
+            <div class="classes" id="scores" role="group" aria-label="Class probabilities"></div>
+          </section>
+        </div>
+        <section class="timeline">
+          <div class="timelineHead">
+            <h2>Training playback</h2>
+            <dl>
+              <div>
+                <dt>Epoch</dt>
+                <dd id="epoch"></dd>
+              </div>
+              <div>
+                <dt>Test accuracy</dt>
+                <dd id="accuracy"></dd>
+              </div>
+              <div>
+                <dt>Loss</dt>
+                <dd id="loss"></dd>
+              </div>
+            </dl>
+          </div>
+          <div class="transport">
+            <button id="play" aria-label="Play training" title="Play training">
+              <i data-lucide="play"></i>
+            </button>
+            <div class="rail">
+              <div class="track"><div class="progress"></div></div>
+              <div class="marks" id="marks"></div>
+              <input
+                type="range"
+                id="progress"
+                min="0"
+                max="16"
+                step="1"
+                aria-label="Training checkpoint"
+              />
+              <div class="ruler">
+                <span>Untrained</span><span id="step"></span><span>Fully trained</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+      <section id="bench" aria-labelledby="benchTitle" hidden></section>
+    </main>
+    <footer class="wrap">
+      <span>MNIST <b>·</b> 784 → 128 → 10 <b>·</b> <span id="params">101,770</span> parameters</span
+      ><span>Trained in CUDA <b>·</b> Runs in your browser</span>
+    </footer>
+    <dialog id="samples" aria-labelledby="samplesTitle">
+      <div class="modalHead">
+        <h2 id="samplesTitle">Try a sample</h2>
+        <button class="icon close" aria-label="Close samples"><i data-lucide="x"></i></button>
+      </div>
+      <p>
+        Choose a digit from the MNIST test set. The groups reflect the fully trained model’s
+        predictions.
+      </p>
+      <div id="choices"></div>
+    </dialog>
+    <dialog id="guide" aria-labelledby="guideTitle">
+      <div class="modalHead">
+        <h2 id="guideTitle">How it works</h2>
+        <button class="icon close" aria-label="Close guide"><i data-lucide="x"></i></button>
+      </div>
+      <h3>Input</h3>
+      <p>
+        Draw one digit near the center or pick a test example. Each of the 784 pixels has a
+        brightness between zero and one. Your strokes stay in this browser.
+      </p>
+      <h3>Hidden layer</h3>
+      <p>
+        Each dot is one neuron. It adds up weighted pixels and a bias. A ReLU activation sets
+        negative results to zero. Brighter dots mean stronger responses.
+      </p>
+      <p>
+        The lines summarize connections in groups of eight neurons. The left side groups pixels by
+        image row. The right side shows how strongly each group contributes to a digit’s score.
+        Color highlights the leading digit. Select a score to trace a different output.
+      </p>
+      <h3>Prediction</h3>
+      <p>
+        Softmax turns ten scores into percentages that add up to 100% before rounding. A confident
+        prediction can still be wrong. Try an example from the missed digits.
+      </p>
+      <h3>Training playback</h3>
+      <p>
+        Play the 17 saved states of one training run, from random weights through 12 epochs. The
+        first few stops are closer together in training time to show early changes. Accuracy and
+        cross-entropy loss cover all 10,000 test images. The prediction uses just the digit on
+        screen.
+      </p>
+      <h3>Benchmarks</h3>
+      <p>
+        The engine trains locally in C++ and CUDA. The benchmark compares full training epochs and
+        includes a separate Nsight Compute profile. Browser playback uses the saved weights and does
+        no training.
+      </p>
+    </dialog>
+  </body>
+</html>
