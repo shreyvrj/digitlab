@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#101214" />
     <meta
       name="description"
-      content="Draw a digit, replay the training of a CUDA neural network and explore timings, GPU memory use and kernel profiles on an RTX 4070 Laptop GPU."
+      content="Handwritten digit recognition on MNIST with 17 training checkpoints and CUDA benchmarks on an RTX 4070 Laptop GPU."
     />
     <link rel="icon" type="image/svg+xml" href="./digitlab.svg" />
     <title>DigitLab · Handwriting recognition</title>
@@ -44,7 +44,7 @@
         <div class="intro">
           <div>
             <h1 id="labTitle">Digit recognition</h1>
-            <p>Draw a digit from 0 to 9 or edit the sample to see how the network responds.</p>
+            <p>Draw a digit or edit the sample, then replay training.</p>
           </div>
           <button id="examples" class="outline">
             <i data-lucide="layout-grid"></i>Try a sample<i data-lucide="chevron-down"></i>
@@ -151,18 +151,14 @@
       <section id="bench" aria-labelledby="benchTitle" hidden></section>
     </main>
     <footer class="wrap">
-      <span>MNIST <b>·</b> 784 → 128 → 10 <b>·</b> <span id="params">101,770</span> parameters</span
-      ><span>Trained in CUDA <b>·</b> Runs in your browser</span>
+      MNIST <b>·</b> 784 → 128 → 10 <b>·</b> <span id="params">101,770</span> parameters
     </footer>
     <dialog id="samples" aria-labelledby="samplesTitle">
       <div class="modalHead">
         <h2 id="samplesTitle">Try a sample</h2>
         <button class="icon close" aria-label="Close samples"><i data-lucide="x"></i></button>
       </div>
-      <p>
-        Choose a digit from the MNIST test set. The groups reflect the fully trained model’s
-        predictions.
-      </p>
+      <p>MNIST test images grouped by the final model’s predictions.</p>
       <div id="choices"></div>
     </dialog>
     <dialog id="guide" aria-labelledby="guideTitle">
@@ -173,7 +169,7 @@
       <h3>Input</h3>
       <p>
         Draw one digit near the center or pick a test example. Each of the 784 pixels has a
-        brightness between zero and one. Your strokes stay in this browser.
+        brightness between zero and one.
       </p>
       <h3>Hidden layer</h3>
       <p>
@@ -187,21 +183,18 @@
       </p>
       <h3>Prediction</h3>
       <p>
-        Softmax turns ten scores into percentages that add up to 100% before rounding. A confident
-        prediction can still be wrong. Try an example from the missed digits.
+        Softmax turns ten scores into percentages that add up to 100% before rounding. The highest
+        score determines the prediction.
       </p>
       <h3>Training playback</h3>
       <p>
-        Play the 17 saved states of one training run, from random weights through 12 epochs. The
-        first few stops are closer together in training time to show early changes. Accuracy and
-        cross-entropy loss cover all 10,000 test images. The prediction uses just the digit on
-        screen.
+        Move the slider to see how the same digit scores at 17 checkpoints, from random weights
+        through 12 epochs of training. Accuracy and cross-entropy loss cover all 10,000 test images.
       </p>
       <h3>Benchmarks</h3>
       <p>
-        The engine trains locally in C++ and CUDA. The benchmark compares full training epochs and
-        includes a separate Nsight Compute profile. Browser playback uses the saved weights and does
-        no training.
+        The benchmark compares the C++ and CUDA engine with PyTorch over a full training epoch. The
+        Nsight Compute profile measures individual CUDA kernels.
       </p>
     </dialog>
     <script type="module" src="/src/main.ts"></script>

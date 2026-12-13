@@ -152,7 +152,6 @@ dl,
 dl > div,
 .answer,
 .modalHead,
-footer,
 .notice,
 .graphHeader {
   display: flex;
@@ -582,7 +581,6 @@ dd {
 }
 footer.wrap {
   padding: 23px 0 30px;
-  justify-content: space-between;
   color: var(--muted);
   font-size: 0.86rem;
 }
@@ -906,10 +904,6 @@ td:last-child {
   dl {
     gap: 16px;
   }
-  footer.wrap {
-    flex-wrap: wrap;
-    gap: 7px;
-  }
   .wrap {
     width: 94%;
   }
@@ -1167,7 +1161,7 @@ td:last-child {
   }
   footer.wrap {
     font-size: 0.81rem;
-    justify-content: center;
+    text-align: center;
   }
 }
 @media (max-width: 380px) {

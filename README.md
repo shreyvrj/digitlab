@@ -1,16 +1,14 @@
 # DigitLab
 
-A C++ and CUDA training engine for handwritten digits. Draw on a 28 × 28 grid, keep your input fixed and replay the network from random initialization to the end of training.
+A C++ and CUDA training engine for handwritten digit recognition on MNIST. The playground replays 17 checkpoints against the same 28 × 28 drawing.
 
-[Open the playground](https://shreyvrj.github.io/digitlab/) · [Explore the benchmarks](https://shreyvrj.github.io/digitlab/#benchmarks) · [Read the experiment notes](docs/experiments.md)
+[Playground](https://shreyvrj.github.io/digitlab/) · [Benchmarks](https://shreyvrj.github.io/digitlab/#benchmarks) · [Experiment notes](docs/experiments.md)
 
 [![DigitLab classifying an editable eight, with the hidden layer and training controls visible](docs/playground.png)](https://shreyvrj.github.io/digitlab/)
 
-## Try the first eight
+## MNIST example 4123
 
-The starting image is MNIST test example 4123. Before training, the network picks **2**. After 12 epochs it picks **8** with 84.20% confidence, with **3** in second place at 13.83%. Erase part of the left loop, select a class score to trace its connections, or replay training on your own handwriting. The gallery includes examples the final model got wrong.
-
-The browser downloads the selected weights and computes each prediction locally. The CUDA code runs during training and benchmarking. A visitor can use the entire playground without a GPU.
+The opening image is a handwritten **8**. Before training, the network picks **2**. After 12 epochs it gives **8** a score of 84.20% and **3** a score of 13.83%. Select either score to trace its connections to the hidden layer. The gallery includes examples the final model got wrong.
 
 ## Results
 
@@ -32,7 +30,7 @@ Each cell is the median time to train one unaugmented epoch of 60,000 examples o
 - [Training](digitlab/train.py) shuffles images, translates a subset by up to two pixels and saves 17 FP32 checkpoints. [Browser inference](site/src/network.ts) uses the same weight layout and verifies checkpoint hashes on HTTPS.
 - [Validation](digitlab/validate.py) checks both implementations against independent PyTorch layers in float64. All 3,776 prediction comparisons agreed. The largest absolute error across the gradient checks was **3.09 × 10⁻⁷**. These comparisons use overlapping batches and two SGD updates. Test accuracy is measured separately.
 
-## Run the browser demo
+## Run the playground
 
 Use Node 22.12+ and npm. All checkpoints and measurements are included.
 
