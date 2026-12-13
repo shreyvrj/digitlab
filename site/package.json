@@ -1,0 +1,27 @@
+{
+  "name": "digitlab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "preview": "vite preview",
+    "build": "tsc --noEmit && vite build",
+    "test": "playwright test",
+    "format": "prettier --write src tests *.ts index.html package.json tsconfig.json",
+    "check": "prettier --check src tests *.ts index.html"
+  },
+  "dependencies": {
+    "@fontsource-variable/mona-sans": "^5.3.1",
+    "@fontsource-variable/spline-sans-mono": "^5.3.1",
+    "lucide": "^1.91.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "prettier": "^3.10.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}
