@@ -1,0 +1,13 @@
+/build/
+/data/
+/.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.so
+*.ncu-rep
+*.log
+site/node_modules/
+site/dist/
+site/test-results/
+site/playwright-report/
