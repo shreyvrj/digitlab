@@ -1,0 +1,225 @@
+{
+  "batch": 256,
+  "launches": [
+    {
+      "variant": "naive",
+      "operation": "Input projection",
+      "kernel": "gemm_naive<0, 0>",
+      "ns": 72576,
+      "occupancyPct": 49.94,
+      "registers": 40,
+      "sharedBytes": 0,
+      "smThroughputPct": 77.28
+    },
+    {
+      "variant": "naive",
+      "operation": "Hidden bias and ReLU",
+      "kernel": "bias_relu",
+      "ns": 2912,
+      "occupancyPct": 49.67,
+      "registers": 16,
+      "sharedBytes": 0,
+      "smThroughputPct": 5.09
+    },
+    {
+      "variant": "naive",
+      "operation": "Output projection",
+      "kernel": "gemm_naive<0, 0>",
+      "ns": 9504,
+      "occupancyPct": 16.64,
+      "registers": 40,
+      "sharedBytes": 0,
+      "smThroughputPct": 11.39
+    },
+    {
+      "variant": "naive",
+      "operation": "Cross-entropy",
+      "kernel": "cross_entropy",
+      "ns": 7296,
+      "occupancyPct": 16.14,
+      "registers": 34,
+      "sharedBytes": 0,
+      "smThroughputPct": 0.22
+    },
+    {
+      "variant": "naive",
+      "operation": "Output weights gradient",
+      "kernel": "gemm_naive<1, 0>",
+      "ns": 15584,
+      "occupancyPct": 16.53,
+      "registers": 40,
+      "sharedBytes": 0,
+      "smThroughputPct": 7.25
+    },
+    {
+      "variant": "naive",
+      "operation": "Output bias gradient",
+      "kernel": "bias_grad",
+      "ns": 2688,
+      "occupancyPct": 2.08,
+      "registers": 40,
+      "sharedBytes": 0,
+      "smThroughputPct": 0.2
+    },
+    {
+      "variant": "naive",
+      "operation": "Hidden gradient",
+      "kernel": "gemm_naive<0, 1>",
+      "ns": 3328,
+      "occupancyPct": 52.34,
+      "registers": 39,
+      "sharedBytes": 0,
+      "smThroughputPct": 25.63
+    },
+    {
+      "variant": "naive",
+      "operation": "ReLU gradient",
+      "kernel": "relu_backward",
+      "ns": 2880,
+      "occupancyPct": 48.61,
+      "registers": 16,
+      "sharedBytes": 0,
+      "smThroughputPct": 3.81
+    },
+    {
+      "variant": "naive",
+      "operation": "Input weights gradient",
+      "kernel": "gemm_naive<1, 0>",
+      "ns": 63936,
+      "occupancyPct": 80.03,
+      "registers": 40,
+      "sharedBytes": 0,
+      "smThroughputPct": 90.0
+    },
+    {
+      "variant": "naive",
+      "operation": "Hidden bias gradient",
+      "kernel": "bias_grad",
+      "ns": 3968,
+      "occupancyPct": 7.13,
+      "registers": 40,
+      "sharedBytes": 0,
+      "smThroughputPct": 1.71
+    },
+    {
+      "variant": "naive",
+      "operation": "Momentum SGD",
+      "kernel": "momentum_sgd",
+      "ns": 7936,
+      "occupancyPct": 84.09,
+      "registers": 16,
+      "sharedBytes": 0,
+      "smThroughputPct": 8.63
+    },
+    {
+      "variant": "tiled",
+      "operation": "Input projection",
+      "kernel": "gemm_tiled<0>",
+      "ns": 59232,
+      "occupancyPct": 16.66,
+      "registers": 40,
+      "sharedBytes": 4224,
+      "smThroughputPct": 53.05
+    },
+    {
+      "variant": "tiled",
+      "operation": "Hidden bias and ReLU",
+      "kernel": "bias_relu",
+      "ns": 2912,
+      "occupancyPct": 49.41,
+      "registers": 16,
+      "sharedBytes": 0,
+      "smThroughputPct": 5.08
+    },
+    {
+      "variant": "tiled",
+      "operation": "Output projection",
+      "kernel": "gemm_naive<0, 0>",
+      "ns": 10816,
+      "occupancyPct": 16.65,
+      "registers": 40,
+      "sharedBytes": 0,
+      "smThroughputPct": 11.2
+    },
+    {
+      "variant": "tiled",
+      "operation": "Cross-entropy",
+      "kernel": "cross_entropy",
+      "ns": 7360,
+      "occupancyPct": 15.88,
+      "registers": 34,
+      "sharedBytes": 0,
+      "smThroughputPct": 0.22
+    },
+    {
+      "variant": "tiled",
+      "operation": "Output weights gradient",
+      "kernel": "gemm_naive<1, 0>",
+      "ns": 15648,
+      "occupancyPct": 16.46,
+      "registers": 40,
+      "sharedBytes": 0,
+      "smThroughputPct": 7.2
+    },
+    {
+      "variant": "tiled",
+      "operation": "Output bias gradient",
+      "kernel": "bias_grad",
+      "ns": 2688,
+      "occupancyPct": 2.08,
+      "registers": 40,
+      "sharedBytes": 0,
+      "smThroughputPct": 0.2
+    },
+    {
+      "variant": "tiled",
+      "operation": "Hidden gradient",
+      "kernel": "gemm_naive<0, 1>",
+      "ns": 3456,
+      "occupancyPct": 52.4,
+      "registers": 39,
+      "sharedBytes": 0,
+      "smThroughputPct": 25.56
+    },
+    {
+      "variant": "tiled",
+      "operation": "ReLU gradient",
+      "kernel": "relu_backward",
+      "ns": 2976,
+      "occupancyPct": 49.14,
+      "registers": 16,
+      "sharedBytes": 0,
+      "smThroughputPct": 3.81
+    },
+    {
+      "variant": "tiled",
+      "operation": "Input weights gradient",
+      "kernel": "gemm_tiled<1>",
+      "ns": 42944,
+      "occupancyPct": 35.19,
+      "registers": 40,
+      "sharedBytes": 4224,
+      "smThroughputPct": 75.86
+    },
+    {
+      "variant": "tiled",
+      "operation": "Hidden bias gradient",
+      "kernel": "bias_grad",
+      "ns": 4000,
+      "occupancyPct": 7.11,
+      "registers": 40,
+      "sharedBytes": 0,
+      "smThroughputPct": 1.74
+    },
+    {
+      "variant": "tiled",
+      "operation": "Momentum SGD",
+      "kernel": "momentum_sgd",
+      "ns": 7936,
+      "occupancyPct": 84.27,
+      "registers": 16,
+      "sharedBytes": 0,
+      "smThroughputPct": 8.84
+    }
+  ]
+}

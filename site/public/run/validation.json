@@ -1,0 +1,152 @@
+{
+  "reference": "PyTorch CPU float64",
+  "updates": 2,
+  "rtol": 0.0002,
+  "atol": 1e-05,
+  "cases": [
+    {
+      "variant": "naive",
+      "batch": 1,
+      "predictions": 2,
+      "maxAbsoluteError": {
+        "logits": 7.55067091517958e-07,
+        "hidden": 4.2338087258286805e-07,
+        "losses": 2.9663865797058264e-07,
+        "gradients": 3.0905904485623026e-07,
+        "weights": 2.3967379580991377e-08
+      }
+    },
+    {
+      "variant": "naive",
+      "batch": 17,
+      "predictions": 34,
+      "maxAbsoluteError": {
+        "logits": 5.393753936822065e-07,
+        "hidden": 8.186744997473738e-07,
+        "losses": 3.5704952017212577e-07,
+        "gradients": 5.2619216428517745e-08,
+        "weights": 2.3124269665775188e-08
+      }
+    },
+    {
+      "variant": "naive",
+      "batch": 32,
+      "predictions": 64,
+      "maxAbsoluteError": {
+        "logits": 7.066189116056165e-07,
+        "hidden": 9.263988185459482e-07,
+        "losses": 4.033119176405364e-07,
+        "gradients": 3.407191223603334e-08,
+        "weights": 2.7001234248480444e-08
+      }
+    },
+    {
+      "variant": "naive",
+      "batch": 127,
+      "predictions": 254,
+      "maxAbsoluteError": {
+        "logits": 7.754774351553806e-07,
+        "hidden": 9.263988185459482e-07,
+        "losses": 5.029116509902565e-07,
+        "gradients": 2.1565138823981256e-08,
+        "weights": 2.160739381862342e-08
+      }
+    },
+    {
+      "variant": "naive",
+      "batch": 256,
+      "predictions": 512,
+      "maxAbsoluteError": {
+        "logits": 8.492302603357871e-07,
+        "hidden": 1.0668249497136628e-06,
+        "losses": 7.091484484078592e-07,
+        "gradients": 3.532729370842036e-08,
+        "weights": 2.644240337801307e-08
+      }
+    },
+    {
+      "variant": "naive",
+      "batch": 511,
+      "predictions": 1022,
+      "maxAbsoluteError": {
+        "logits": 8.492302603357871e-07,
+        "hidden": 1.0668249497136628e-06,
+        "losses": 7.529163381647663e-07,
+        "gradients": 3.593967141946042e-08,
+        "weights": 2.813243160648682e-08
+      }
+    },
+    {
+      "variant": "tiled",
+      "batch": 1,
+      "predictions": 2,
+      "maxAbsoluteError": {
+        "logits": 7.55067091517958e-07,
+        "hidden": 4.2338087258286805e-07,
+        "losses": 2.9663865797058264e-07,
+        "gradients": 3.0905904485623026e-07,
+        "weights": 2.3967379580991377e-08
+      }
+    },
+    {
+      "variant": "tiled",
+      "batch": 17,
+      "predictions": 34,
+      "maxAbsoluteError": {
+        "logits": 5.393753936822065e-07,
+        "hidden": 8.186744997473738e-07,
+        "losses": 3.5704952017212577e-07,
+        "gradients": 5.2619216428517745e-08,
+        "weights": 2.3124269665775188e-08
+      }
+    },
+    {
+      "variant": "tiled",
+      "batch": 32,
+      "predictions": 64,
+      "maxAbsoluteError": {
+        "logits": 7.066189116056165e-07,
+        "hidden": 9.263988185459482e-07,
+        "losses": 4.033119176405364e-07,
+        "gradients": 3.407191223603334e-08,
+        "weights": 2.7001234248480444e-08
+      }
+    },
+    {
+      "variant": "tiled",
+      "batch": 127,
+      "predictions": 254,
+      "maxAbsoluteError": {
+        "logits": 7.754774351553806e-07,
+        "hidden": 9.263988185459482e-07,
+        "losses": 5.029116509902565e-07,
+        "gradients": 2.1565138823981256e-08,
+        "weights": 2.160739381862342e-08
+      }
+    },
+    {
+      "variant": "tiled",
+      "batch": 256,
+      "predictions": 512,
+      "maxAbsoluteError": {
+        "logits": 8.492302603357871e-07,
+        "hidden": 1.0668249497136628e-06,
+        "losses": 7.091484484078592e-07,
+        "gradients": 3.532729370842036e-08,
+        "weights": 2.644240337801307e-08
+      }
+    },
+    {
+      "variant": "tiled",
+      "batch": 511,
+      "predictions": 1022,
+      "maxAbsoluteError": {
+        "logits": 8.492302603357871e-07,
+        "hidden": 1.0668249497136628e-06,
+        "losses": 7.529163381647663e-07,
+        "gradients": 3.593967141946042e-08,
+        "weights": 2.813243160648682e-08
+      }
+    }
+  ]
+}

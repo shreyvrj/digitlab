@@ -1,0 +1,331 @@
+{
+  "cpu": "AMD Ryzen 9 8945HS w/ Radeon 780M Graphics",
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "driver": "620.73.04",
+  "pytorch": "2.14.1+cu130",
+  "threads": 1,
+  "repeats": 5,
+  "samples": 60000,
+  "batches": [
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "results": [
+    {
+      "impl": "cpu",
+      "batch": 32,
+      "timesMs": [
+        581.032,
+        575.728,
+        580.093,
+        570.136,
+        583.567
+      ],
+      "gpuBytes": null,
+      "medianMs": 580.093
+    },
+    {
+      "impl": "naive",
+      "batch": 32,
+      "timesMs": [
+        154.853,
+        165.13,
+        151.596,
+        133.736,
+        144.535
+      ],
+      "gpuBytes": 1357176,
+      "medianMs": 151.596
+    },
+    {
+      "impl": "tiled",
+      "batch": 32,
+      "timesMs": [
+        212.205,
+        204.951,
+        222.359,
+        200.974,
+        210.572
+      ],
+      "gpuBytes": 1357176,
+      "medianMs": 210.572
+    },
+    {
+      "impl": "torch",
+      "batch": 32,
+      "timesMs": [
+        718.797,
+        650.055,
+        686.235,
+        673.604,
+        638.685
+      ],
+      "gpuBytes": 1358336,
+      "medianMs": 673.604
+    },
+    {
+      "impl": "cpu",
+      "batch": 64,
+      "timesMs": [
+        398.747,
+        403.706,
+        403.274,
+        396.82,
+        402.088
+      ],
+      "gpuBytes": null,
+      "medianMs": 402.088
+    },
+    {
+      "impl": "naive",
+      "batch": 64,
+      "timesMs": [
+        122.205,
+        90.293,
+        104.967,
+        105.953,
+        111.221
+      ],
+      "gpuBytes": 1493112,
+      "medianMs": 105.953
+    },
+    {
+      "impl": "tiled",
+      "batch": 64,
+      "timesMs": [
+        125.75,
+        112.893,
+        110.239,
+        131.072,
+        133.349
+      ],
+      "gpuBytes": 1493112,
+      "medianMs": 125.75
+    },
+    {
+      "impl": "torch",
+      "batch": 64,
+      "timesMs": [
+        377.129,
+        378.132,
+        379.671,
+        351.183,
+        373.8
+      ],
+      "gpuBytes": 1492480,
+      "medianMs": 377.129
+    },
+    {
+      "impl": "cpu",
+      "batch": 128,
+      "timesMs": [
+        305.093,
+        305.561,
+        304.858,
+        309.036,
+        307.64
+      ],
+      "gpuBytes": null,
+      "medianMs": 305.561
+    },
+    {
+      "impl": "naive",
+      "batch": 128,
+      "timesMs": [
+        81.048,
+        67.865,
+        78.489,
+        79.146,
+        71.288
+      ],
+      "gpuBytes": 1764984,
+      "medianMs": 78.489
+    },
+    {
+      "impl": "tiled",
+      "batch": 128,
+      "timesMs": [
+        73.272,
+        71.704,
+        77.57,
+        78.188,
+        72.249
+      ],
+      "gpuBytes": 1764984,
+      "medianMs": 73.272
+    },
+    {
+      "impl": "torch",
+      "batch": 128,
+      "timesMs": [
+        193.88,
+        212.324,
+        211.728,
+        217.322,
+        199.387
+      ],
+      "gpuBytes": 1761280,
+      "medianMs": 211.728
+    },
+    {
+      "impl": "cpu",
+      "batch": 256,
+      "timesMs": [
+        256.531,
+        258.885,
+        260.027,
+        255.953,
+        254.993
+      ],
+      "gpuBytes": null,
+      "medianMs": 256.531
+    },
+    {
+      "impl": "naive",
+      "batch": 256,
+      "timesMs": [
+        64.767,
+        60.114,
+        67.041,
+        70.63,
+        62.539
+      ],
+      "gpuBytes": 2308728,
+      "medianMs": 64.767
+    },
+    {
+      "impl": "tiled",
+      "batch": 256,
+      "timesMs": [
+        54.947,
+        52.595,
+        59.083,
+        61.351,
+        60.634
+      ],
+      "gpuBytes": 2308728,
+      "medianMs": 59.083
+    },
+    {
+      "impl": "torch",
+      "batch": 256,
+      "timesMs": [
+        123.332,
+        115.934,
+        134.338,
+        122.319,
+        142.08
+      ],
+      "gpuBytes": 2298880,
+      "medianMs": 123.332
+    },
+    {
+      "impl": "cpu",
+      "batch": 512,
+      "timesMs": [
+        235.444,
+        236.009,
+        233.53,
+        231.895,
+        232.175
+      ],
+      "gpuBytes": null,
+      "medianMs": 233.53
+    },
+    {
+      "impl": "naive",
+      "batch": 512,
+      "timesMs": [
+        58.934,
+        54.109,
+        61.266,
+        62.699,
+        52.35
+      ],
+      "gpuBytes": 3396216,
+      "medianMs": 58.934
+    },
+    {
+      "impl": "tiled",
+      "batch": 512,
+      "timesMs": [
+        61.215,
+        47.911,
+        37.644,
+        53.907,
+        50.512
+      ],
+      "gpuBytes": 3396216,
+      "medianMs": 50.512
+    },
+    {
+      "impl": "torch",
+      "batch": 512,
+      "timesMs": [
+        72.355,
+        76.791,
+        75.393,
+        78.864,
+        75.238
+      ],
+      "gpuBytes": 3374080,
+      "medianMs": 75.393
+    },
+    {
+      "impl": "cpu",
+      "batch": 1024,
+      "timesMs": [
+        228.804,
+        230.578,
+        226.202,
+        226.367,
+        227.724
+      ],
+      "gpuBytes": null,
+      "medianMs": 227.724
+    },
+    {
+      "impl": "naive",
+      "batch": 1024,
+      "timesMs": [
+        50.086,
+        42.647,
+        57.643,
+        57.638,
+        54.151
+      ],
+      "gpuBytes": 5571192,
+      "medianMs": 54.151
+    },
+    {
+      "impl": "tiled",
+      "batch": 1024,
+      "timesMs": [
+        37.6,
+        46.372,
+        49.116,
+        44.003,
+        32.705
+      ],
+      "gpuBytes": 5571192,
+      "medianMs": 44.003
+    },
+    {
+      "impl": "torch",
+      "batch": 1024,
+      "timesMs": [
+        65.543,
+        59.12,
+        48.126,
+        55.669,
+        63.865
+      ],
+      "gpuBytes": 7294464,
+      "medianMs": 59.12
+    }
+  ]
+}

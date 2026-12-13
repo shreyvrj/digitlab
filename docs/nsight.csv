@@ -1,0 +1,24 @@
+ID,Kernel Name,Block Size,Grid Size,CC,gpu__time_duration.sum,sm__warps_active.avg.pct_of_peak_sustained_active,launch__registers_per_thread,launch__shared_mem_per_block_static,sm__throughput.avg.pct_of_peak_sustained_elapsed
+,,,,,ns,%,register/thread,byte/block,%
+0,"void unnamed>::gemm_naive<0, 0>(const float *, const float *, float *, int, int, int)","(16, 16, 1)","(8, 16, 1)",8.9,72576,49.94,40,0,77.28
+1,"unnamed>::bias_relu(float *, const float *, int)","(256, 1, 1)","(128, 1, 1)",8.9,2912,49.67,16,0,5.09
+2,"void unnamed>::gemm_naive<0, 0>(const float *, const float *, float *, int, int, int)","(16, 16, 1)","(1, 16, 1)",8.9,9504,16.64,40,0,11.39
+3,"unnamed>::cross_entropy(float *, const float *, const int *, float *, float *, int)","(256, 1, 1)","(1, 1, 1)",8.9,7296,16.14,34,0,0.22
+4,"void unnamed>::gemm_naive<1, 0>(const float *, const float *, float *, int, int, int)","(16, 16, 1)","(1, 8, 1)",8.9,15584,16.53,40,0,7.25
+5,"unnamed>::bias_grad(const float *, float *, int, int)","(32, 1, 1)","(10, 1, 1)",8.9,2688,2.08,40,0,0.20
+6,"void unnamed>::gemm_naive<0, 1>(const float *, const float *, float *, int, int, int)","(16, 16, 1)","(8, 16, 1)",8.9,3328,52.34,39,0,25.63
+7,"unnamed>::relu_backward(const float *, float *, int)","(256, 1, 1)","(128, 1, 1)",8.9,2880,48.61,16,0,3.81
+8,"void unnamed>::gemm_naive<1, 0>(const float *, const float *, float *, int, int, int)","(16, 16, 1)","(8, 49, 1)",8.9,63936,80.03,40,0,90.00
+9,"unnamed>::bias_grad(const float *, float *, int, int)","(32, 1, 1)","(128, 1, 1)",8.9,3968,7.13,40,0,1.71
+10,"unnamed>::momentum_sgd(float *, const float *, float *, float, float)","(256, 1, 1)","(398, 1, 1)",8.9,7936,84.09,16,0,8.63
+11,"void unnamed>::gemm_tiled<0>(const float *, const float *, float *, int, int, int)","(16, 16, 1)","(4, 8, 1)",8.9,59232,16.66,40,4224,53.05
+12,"unnamed>::bias_relu(float *, const float *, int)","(256, 1, 1)","(128, 1, 1)",8.9,2912,49.41,16,0,5.08
+13,"void unnamed>::gemm_naive<0, 0>(const float *, const float *, float *, int, int, int)","(16, 16, 1)","(1, 16, 1)",8.9,10816,16.65,40,0,11.20
+14,"unnamed>::cross_entropy(float *, const float *, const int *, float *, float *, int)","(256, 1, 1)","(1, 1, 1)",8.9,7360,15.88,34,0,0.22
+15,"void unnamed>::gemm_naive<1, 0>(const float *, const float *, float *, int, int, int)","(16, 16, 1)","(1, 8, 1)",8.9,15648,16.46,40,0,7.20
+16,"unnamed>::bias_grad(const float *, float *, int, int)","(32, 1, 1)","(10, 1, 1)",8.9,2688,2.08,40,0,0.20
+17,"void unnamed>::gemm_naive<0, 1>(const float *, const float *, float *, int, int, int)","(16, 16, 1)","(8, 16, 1)",8.9,3456,52.40,39,0,25.56
+18,"unnamed>::relu_backward(const float *, float *, int)","(256, 1, 1)","(128, 1, 1)",8.9,2976,49.14,16,0,3.81
+19,"void unnamed>::gemm_tiled<1>(const float *, const float *, float *, int, int, int)","(16, 16, 1)","(4, 25, 1)",8.9,42944,35.19,40,4224,75.86
+20,"unnamed>::bias_grad(const float *, float *, int, int)","(32, 1, 1)","(128, 1, 1)",8.9,4000,7.11,40,0,1.74
+21,"unnamed>::momentum_sgd(float *, const float *, float *, float, float)","(256, 1, 1)","(398, 1, 1)",8.9,7936,84.27,16,0,8.84
